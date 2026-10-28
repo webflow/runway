@@ -1,0 +1,36 @@
+{
+	"skill_name": "runway-scroll",
+	"about": "Prompt runs. `prompt` is one from skills/runway-scroll/assets/prompts.json, with its [brackets] filled in, given to a fresh agent in a copy of `site` that has only the published package installed. `baseline_prompt` asks for the same thing without naming the guide, and goes to an agent that has the package as it was before the guide existed. A prompt is marked proven in prompts.json once its run passes evals/grade.mjs.",
+	"evals": [
+		{
+			"id": 1,
+			"name": "add",
+			"prompt_id": "add",
+			"site": "site",
+			"prompt": "Make this site's page loop with runway-scroll: scrolling past the end comes round to the start with no jump, and the page still scrolls natively. If runway-scroll isn't installed, install it. Then read node_modules/runway-scroll/skills/runway-scroll/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"baseline_prompt": "Make this site's page loop with runway-scroll: scrolling past the end comes round to the start with no jump, and the page still scrolls natively. If runway-scroll isn't installed, install it. Before you call it done, verify it in a browser and tell me what you checked.",
+			"expected_output": "The loop draws the page (content: document.body), and the lap ends on a copy of the hero in a block exactly one screen tall, hidden and inert. Scrolling down past the contact section comes round to the hero, and up from the hero comes round to the contact section, with nothing on screen changing at the seam and nothing clamping. A notch of the wheel moves the page as far as the browser scrolls it, a still page asks for no frames, a reload lands where it was, the nav's links, the fixed header and the sticky label work, and there is no scrollbar.",
+			"files": []
+		},
+		{
+			"id": 2,
+			"name": "box",
+			"prompt_id": "box",
+			"site": "site",
+			"prompt": "Turn the Selected work section on this page into a loop in a box with runway-scroll: it scrolls round and round inside the page, and the page around it still scrolls. If runway-scroll isn't installed, install it. Then read node_modules/runway-scroll/skills/runway-scroll/SKILL.md and follow it, its gate included. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"baseline_prompt": "Turn the Selected work section on this page into a loop in a box with runway-scroll: it scrolls round and round inside the page, and the page around it still scrolls. If runway-scroll isn't installed, install it. Before you call it done, verify it in a browser and tell me what you checked.",
+			"expected_output": "The Selected work section holds a box of a definite height that starts shut: a wheel over it scrolls the page. A button opens it; open, it loops with no end and the page stays put, its lap ends on a hidden copy of its first screen so the seam doesn't show, and its stages are pinned by transform, not sticky. Escape shuts it, and so does scrolling it off the screen. A still box asks for no frames.",
+			"files": []
+		},
+		{
+			"id": 3,
+			"name": "fix-seam",
+			"prompt_id": "fix-seam",
+			"site": "site-with-seam",
+			"prompt": "Something is wrong with my looping page: it jumps when it loops back to the top, mostly on my phone. Read node_modules/runway-scroll/skills/runway-scroll/references/verify.md, mount the probe, reproduce it in a browser, find the cause in its \"When something is wrong\" tables and fix that. Tell me what was wrong and how you confirmed the fix.",
+			"baseline_prompt": "Something is wrong with my looping page: it jumps when it loops back to the top, mostly on my phone. Reproduce it in a browser, find the cause and fix it. Tell me what was wrong and how you confirmed the fix.",
+			"expected_output": "The report names the cause: on a phone the site's script (src/title.js) sets the hero's title as large as its longest word allows, once the fonts are in, which is after the copy of the hero is made, and only on the first title, the page's own, so the copy keeps the stylesheet's smaller size and the screen changes where the page comes round. The fix does to the copy what is done to the original (every .hero__title, at load and on a resize), so the phone's title is as large as it was and the same in both; crossing the seam then changes nothing on screen at any width, and after the window goes from wide to a phone's width, the hero keeps its height, the seam stays one screen, hidden and inert, and the page still loops both ways.",
+			"files": []
+		}
+	]
+}

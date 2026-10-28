@@ -1,0 +1,251 @@
+:root {
+	--ink: #1b1a17;
+	--paper: #f4f1ea;
+	--muted: #6b675d;
+	--sea: #2f5d50;
+	--header: 64px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font:
+		18px/1.5 ui-sans-serif,
+		system-ui,
+		sans-serif;
+}
+
+a {
+	color: inherit;
+}
+
+.header {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--header);
+	padding: 0 32px;
+	border-bottom: 1px solid rgb(27 26 23 / 0.12);
+	background: var(--paper);
+	font-size: 15px;
+}
+
+.header a {
+	text-decoration: none;
+}
+
+.header__logo {
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.header__nav {
+	display: flex;
+	gap: 24px;
+}
+
+section {
+	scroll-margin-top: var(--header);
+	padding: 96px 32px;
+}
+
+.section-title,
+.eyebrow,
+.studio__label {
+	margin: 0 0 32px;
+	color: var(--sea);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* The first screen, and a little more: the reel runs past the fold. */
+.hero {
+	min-height: 100vh;
+	padding-top: calc(var(--header) + 56px);
+}
+
+.hero__title {
+	max-width: 16em;
+	margin: 0 0 40px;
+	font-size: clamp(36px, 5.4vw, 72px);
+	line-height: 1.05;
+}
+
+.hero__reel {
+	position: relative;
+	height: 70vh;
+	margin: 0;
+	border-radius: 6px;
+	background:
+		radial-gradient(circle at 70% 35%, #e9c46a 0 9%, transparent 9.5%),
+		linear-gradient(180deg, #8ab0ab 0 55%, #2f5d50 55% 100%);
+}
+
+.hero__reel figcaption {
+	position: absolute;
+	bottom: 20px;
+	left: 24px;
+	color: #fff;
+	font-size: 15px;
+}
+
+.work {
+	background: #e8e3d8;
+}
+
+.work__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 48px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.project__image {
+	aspect-ratio: 4 / 3;
+	border-radius: 4px;
+}
+
+.project__image--tide {
+	background: linear-gradient(160deg, #264653, #2a9d8f);
+}
+
+.project__image--rope {
+	background: repeating-linear-gradient(45deg, #b5835a 0 14px, #8c5e3c 14px 28px);
+}
+
+.project__image--press {
+	background: linear-gradient(90deg, #f6f1e3 0 50%, #1d3557 50% 100%);
+}
+
+.project__image--fennel {
+	background: radial-gradient(circle at 30% 60%, #6a994e 0 30%, #a7c957 30% 100%);
+}
+
+.project__image--field {
+	background: linear-gradient(180deg, #f4a261 0 40%, #e9c46a 40% 70%, #6d597a 70% 100%);
+}
+
+.project__image--radio {
+	background: repeating-radial-gradient(circle at 50% 50%, #e63946 0 12px, #f1faee 12px 24px);
+}
+
+.project__title {
+	margin: 16px 0 4px;
+	font-size: 22px;
+}
+
+.project__meta {
+	margin: 0;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.studio {
+	display: grid;
+	grid-template-columns: 12em 1fr;
+	gap: 32px;
+}
+
+/* Held under the header while the studio's text goes by. */
+.studio__label {
+	position: sticky;
+	top: var(--header);
+	align-self: start;
+	margin: 0;
+	padding: 16px 0;
+}
+
+.studio__text {
+	max-width: 36em;
+}
+
+.studio__text p {
+	margin: 0 0 1.4em;
+}
+
+.studio__lead {
+	font-size: 30px;
+	line-height: 1.25;
+}
+
+.services {
+	background: var(--sea);
+	color: var(--paper);
+}
+
+.services .section-title {
+	color: #e9c46a;
+}
+
+.services__list {
+	display: grid;
+	grid-template-columns: 8em 1fr;
+	gap: 24px 32px;
+	max-width: 48em;
+	margin: 0;
+}
+
+.services__list dt {
+	font-weight: 700;
+}
+
+.services__list dd {
+	margin: 0;
+}
+
+.contact__mail {
+	margin: 0 0 16px;
+	font-size: clamp(28px, 4.4vw, 56px);
+	font-weight: 700;
+}
+
+.contact__address {
+	margin: 0 0 96px;
+	color: var(--muted);
+}
+
+.footer {
+	color: var(--muted);
+	font-size: 15px;
+}
+
+@media (max-width: 640px) {
+	.header {
+		padding: 0 16px;
+	}
+
+	.header__nav {
+		gap: 14px;
+	}
+
+	section {
+		padding: 72px 16px;
+	}
+
+	.hero {
+		padding-top: calc(var(--header) + 32px);
+	}
+
+	.studio {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.studio__label {
+		background: var(--paper);
+	}
+}
