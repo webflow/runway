@@ -1,0 +1,67 @@
+{
+	"name": "runway-scroll",
+	"version": "0.4.0",
+	"description": "Native infinite scroll without hijacking the browser: the page loops, an empty runway scrolls, and one coordinate drives everything on screen",
+	"license": "MIT",
+	"type": "module",
+	"repository": "github:webflow/wf-runway",
+	"homepage": "https://runway-scroll.js.org",
+	"bugs": "https://github.com/webflow/wf-runway/issues",
+	"keywords": [
+		"scroll",
+		"infinite-scroll",
+		"loop",
+		"native-scroll",
+		"scroll-driven",
+		"animation"
+	],
+	"packageManager": "pnpm@11.6.0",
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"files": [
+		"dist",
+		"skills",
+		"LICENSE",
+		"README.md"
+	],
+	"sideEffects": false,
+	"publishConfig": {
+		"access": "public"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./probe": {
+			"types": "./dist/probe.d.ts",
+			"default": "./dist/probe.js"
+		},
+		"./engine": {
+			"types": "./dist/engine.d.ts",
+			"default": "./dist/engine.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"prepublishOnly": "pnpm build",
+		"dev": "tsdown --watch",
+		"check": "tsc --noEmit -p tsconfig.json",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"e2e": "node scripts/e2e.mjs",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"release": "node scripts/release.mjs"
+	},
+	"devDependencies": {
+		"prettier": "^3.9.6",
+		"tsdown": "^0.23.0",
+		"typescript": "^6.0.3",
+		"vitest": "^4.1.11"
+	}
+}
