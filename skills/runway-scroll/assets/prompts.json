@@ -1,0 +1,24 @@
+{
+	"library": "runway-scroll",
+	"about": "Prompts for a person to hand to a coding agent. The docs site and the README show them by id, word for word. Text in [brackets] is for the person to replace. `proven` is the date the prompt last passed a run by a fresh agent that had only the published package; a prompt without one isn't shown.",
+	"prompts": [
+		{
+			"id": "add",
+			"title": "Make the page loop",
+			"text": "Make this site's page loop with runway-scroll: scrolling past the end comes round to the start with no jump, and the page still scrolls natively. If runway-scroll isn't installed, install it. Then read node_modules/runway-scroll/skills/runway-scroll/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"proven": "2026-10-07"
+		},
+		{
+			"id": "box",
+			"title": "A loop in a box",
+			"text": "Turn [the element] on this page into a loop in a box with runway-scroll: it scrolls round and round inside the page, and the page around it still scrolls. If runway-scroll isn't installed, install it. Then read node_modules/runway-scroll/skills/runway-scroll/SKILL.md and follow it, its gate included. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"proven": "2026-10-07"
+		},
+		{
+			"id": "fix-seam",
+			"title": "A loop that jumps where it comes round",
+			"text": "Something is wrong with my looping page: [it jumps when it loops back to the top, mostly on my phone]. Read node_modules/runway-scroll/skills/runway-scroll/references/verify.md, mount the probe, reproduce it in a browser, find the cause in its \"When something is wrong\" tables and fix that. Tell me what was wrong and how you confirmed the fix.",
+			"proven": "2026-10-07"
+		}
+	]
+}
