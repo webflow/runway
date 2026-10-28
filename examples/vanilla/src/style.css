@@ -1,0 +1,531 @@
+:root {
+	--ground: #f3f0e9;
+	--ink: #17160f;
+	--muted: #6b665c;
+	--faint: #a39d91;
+	--ph: #dcd8cf;
+	--rule: #e1ddd4;
+	--accent: #e2542c;
+
+	--slab: 'Zilla Slab', 'Rockwell', 'Roboto Slab', Georgia, serif;
+	--sans: 'IBM Plex Sans', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+	--gutter: clamp(20px, 4vw, 48px);
+	/* Declared, not left to the type, so what sticks under the nav knows where that is. */
+	--nav: 58px;
+	--enter: 760ms cubic-bezier(0.2, 0.7, 0.15, 1);
+	--leave: 240ms ease-out;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--ground);
+	color: var(--ink);
+	/* No rubber-band and no chaining to the browser UI. */
+	overscroll-behavior: none;
+	/* A scrollbar would be a ruler against a runway a million pixels long. */
+	scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+	display: none;
+}
+
+body {
+	margin: 0;
+	font-family: var(--sans);
+	font-size: 17px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Nothing here pins or moves the page. runway-scroll pins the body to the
+   screen and scrolls it, so everything below is an ordinary page in flow. */
+
+/* ---------- the seam: the last screen of the lap is its first ---------- */
+
+/* Exactly one screen of the hero's clone. The lap is what the body scrolls,
+   measured rather than declared, so whatever follows the last section must be
+   one screen and no more, or the lap would run on past the frame it began on. */
+.seam {
+	height: 100vh;
+	height: 100lvh;
+	overflow: hidden;
+}
+
+.wrap {
+	width: min(1200px, 100% - 2 * var(--gutter));
+	margin-inline: auto;
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: var(--nav);
+	padding: 0 var(--gutter);
+	background: color-mix(in srgb, var(--ground) 86%, transparent);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.nav button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.nav button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+.mark {
+	font-family: var(--slab);
+	font-weight: 700;
+	font-size: 20px;
+}
+
+.links {
+	display: flex;
+	gap: 26px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.links button:hover {
+	color: var(--accent);
+}
+
+/* Progress through the lap: the one thing that scrubs continuously. */
+.progress {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 2px;
+	background: var(--rule);
+}
+
+.progress i {
+	display: block;
+	height: 100%;
+	background: var(--accent);
+	transform-origin: left;
+	transform: scaleX(0);
+}
+
+@media (max-width: 640px) {
+	.links {
+		display: none;
+	}
+}
+
+/* ---------- sections ---------- */
+
+section {
+	padding: clamp(120px, 15vw, 220px) 0;
+}
+
+.eyebrow {
+	display: flex;
+	gap: 18px;
+	margin: 0 0 22px;
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.eyebrow b {
+	color: var(--accent);
+	font-weight: 500;
+}
+
+/* Slab headings, each line revealed from beneath its own clip: the entrance. */
+.slab {
+	margin: 0 0 28px;
+	font-family: var(--slab);
+	font-weight: 700;
+	font-size: clamp(2.6rem, 7.2vw, 6.4rem);
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+}
+
+.slab > span {
+	display: block;
+	overflow: hidden;
+	/* Room for descenders inside the clip. */
+	padding-bottom: 0.1em;
+	margin-bottom: -0.1em;
+}
+
+.slab > span > span {
+	display: block;
+	transform: translateY(110%);
+	transition: transform var(--leave);
+}
+
+.slab > span:nth-child(2) > span {
+	--l: 1;
+}
+
+.slab > span:nth-child(3) > span {
+	--l: 2;
+}
+
+.is-live .slab > span > span {
+	transform: none;
+	transition: transform var(--enter);
+	transition-delay: calc(var(--l, 0) * 80ms);
+}
+
+.slab.small {
+	margin-bottom: 14px;
+	font-size: 2rem;
+}
+
+/* Copy and cards rise in, staggered by `--i`; the leave is quick and unstaggered. */
+.rise,
+.card,
+.person {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity var(--leave),
+		transform var(--leave);
+}
+
+.is-live .rise,
+.card.is-live,
+.is-live .person {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity var(--enter),
+		transform var(--enter);
+	transition-delay: calc(140ms + var(--i, 0) * 90ms);
+}
+
+/* Image placeholders, revealed from the bottom. */
+.ph {
+	background: var(--ph);
+	border-radius: 6px;
+	clip-path: inset(100% 0 0 0);
+	transition: clip-path var(--leave);
+}
+
+.is-live .ph {
+	clip-path: inset(0);
+	transition: clip-path var(--enter);
+	transition-delay: calc(60ms + var(--i, 0) * 90ms);
+}
+
+.cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 32px 48px;
+	max-width: 64rem;
+}
+
+.cols.three {
+	grid-template-columns: repeat(3, 1fr);
+	max-width: none;
+}
+
+.cols p {
+	margin: 0;
+	color: var(--muted);
+	font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+}
+
+.cols p.lead {
+	color: var(--ink);
+}
+
+@media (max-width: 800px) {
+	.cols,
+	.cols.three {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- hero, and footer ---------- */
+
+.hero {
+	padding: 0;
+}
+
+.hero-grid {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100vh;
+	min-height: 100lvh;
+	padding: 88px 0 22px;
+}
+
+.hero-main {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 32px 48px;
+	align-items: end;
+	padding: 24px 0 40px;
+}
+
+.hero-main .slab {
+	margin: 0;
+}
+
+.hero-ph {
+	width: 100%;
+	max-height: 56vh;
+	aspect-ratio: 4 / 5;
+	justify-self: end;
+}
+
+.hero-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 28px;
+	align-items: baseline;
+	justify-content: space-between;
+	padding-top: 18px;
+	border-top: 1px solid var(--rule);
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.mail {
+	color: var(--ink);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mail:hover {
+	color: var(--accent);
+}
+
+.social {
+	display: flex;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (max-width: 800px) {
+	.hero-main {
+		grid-template-columns: 1fr;
+	}
+
+	.hero-ph {
+		max-height: 34vh;
+		aspect-ratio: 16 / 10;
+	}
+}
+
+/* ---------- work ---------- */
+
+/* Sticky, which a page moved by a transform cannot have: nothing scrolls there
+   for it to stick to. Here the body does, so it holds under the nav while the
+   work goes by and leaves with it, on every lap. The section's own top padding
+   is given to the block after it, so the label sits at the very top of the
+   section and has the whole of it to stick through. */
+.work {
+	padding-top: 0;
+}
+
+.pinline {
+	position: sticky;
+	top: var(--nav);
+	z-index: 2;
+	margin-bottom: clamp(120px, 15vw, 220px);
+	border-bottom: 1px solid var(--rule);
+	background: color-mix(in srgb, var(--ground) 92%, transparent);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.pinline .wrap {
+	display: flex;
+	justify-content: space-between;
+	padding: 12px 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 44px var(--gutter);
+	margin-top: 12px;
+}
+
+.card .ph {
+	aspect-ratio: 4 / 3;
+	margin-bottom: 14px;
+}
+
+.card h3 {
+	margin: 0;
+	font-family: var(--slab);
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.1;
+}
+
+.card p {
+	margin: 4px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+@media (max-width: 640px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- services ---------- */
+
+.service ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--muted);
+}
+
+.service li {
+	padding: 10px 0;
+	border-top: 1px solid var(--rule);
+}
+
+/* ---------- studio ---------- */
+
+.team {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+	margin-top: 64px;
+}
+
+.person {
+	margin: 0;
+}
+
+.person .ph {
+	aspect-ratio: 1;
+	margin-bottom: 12px;
+}
+
+.person figcaption {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.person figcaption b {
+	display: block;
+	color: var(--ink);
+	font-weight: 500;
+}
+
+@media (max-width: 640px) {
+	.team {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ---------- clients ---------- */
+
+.quote {
+	margin: 0;
+}
+
+.quote p {
+	max-width: 24ch;
+	margin: 0 0 18px;
+	font-family: var(--slab);
+	font-weight: 600;
+	font-size: clamp(1.6rem, 3.6vw, 3rem);
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+
+.quote footer {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 52px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.logos li {
+	padding: 12px 22px;
+	border-radius: 999px;
+	background: var(--ph);
+	color: var(--muted);
+	font-family: var(--slab);
+	font-weight: 600;
+}
+
+/* ---------- contact ---------- */
+
+.contact .lead {
+	max-width: 36rem;
+	margin: 0 0 28px;
+	color: var(--muted);
+	font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+}
+
+.button {
+	display: inline-block;
+	padding: 16px 26px;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--ground);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.button:hover {
+	background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.slab > span > span,
+	.is-live .slab > span > span,
+	.rise,
+	.card,
+	.person,
+	.ph,
+	.is-live .rise,
+	.card.is-live,
+	.is-live .person,
+	.is-live .ph {
+		transition: none;
+	}
+}

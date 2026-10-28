@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Loop Studio</title>
+		<meta
+			name="description"
+			content="A studio site that scrolls forever without hijacking the browser: plain DOM, one coordinate, and a footer that is the hero."
+		/>
+		<!-- A demo of a technique, not a studio: keep it out of search. -->
+		<meta name="robots" content="noindex" />
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%2317160f' stroke-width='2.4'/%3E%3C/svg%3E"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+		/>
+	</head>
+	<body>
+		<header class="nav">
+			<button class="mark" type="button" data-to="hero">Loop Studio</button>
+			<nav class="links" aria-label="Sections">
+				<button type="button" data-to="work">Work</button>
+				<button type="button" data-to="services">Services</button>
+				<button type="button" data-to="studio">Studio</button>
+				<button type="button" data-to="contact">Contact</button>
+			</nav>
+			<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+		</header>
+
+		<!-- The page, and nothing around it: runway-scroll pins the body to the
+		     screen and scrolls it to the folded coordinate, so this is plain,
+		     in-flow markup. The nav is fixed and a label below is sticky, and
+		     both simply work. -->
+		<main class="lap" id="lap">
+			<!-- The hero, and the footer: main.ts clones this block after the last section. -->
+			<section class="hero" id="hero" data-enter>
+				<div class="wrap hero-grid">
+					<p class="eyebrow">
+						<b>Design &amp; motion studio</b><span>Lisbon, and wherever you are</span>
+					</p>
+					<div class="hero-main">
+						<h1 class="slab">
+							<span><span>Brands, sites</span></span>
+							<span><span>and films that</span></span>
+							<span><span>keep going.</span></span>
+						</h1>
+						<div class="ph hero-ph" aria-hidden="true"></div>
+					</div>
+					<div class="hero-foot">
+						<a class="mail" href="mailto:hello@loopstudio.example">hello@loopstudio.example</a>
+						<ul class="social">
+							<li>Instagram</li>
+							<li>LinkedIn</li>
+							<li>Are.na</li>
+						</ul>
+						<small>&copy; 2026 Loop Studio</small>
+					</div>
+				</div>
+			</section>
+
+			<section class="intro" id="intro" data-enter>
+				<div class="wrap">
+					<p class="eyebrow"><b>01</b><span>Studio</span></p>
+					<h2 class="slab">
+						<span><span>Small studio.</span></span>
+						<span><span>Long attention span.</span></span>
+					</h2>
+					<div class="cols">
+						<p class="rise lead" style="--i: 0">
+							We are nine people making brand systems, websites and product film for founders and
+							teams who ship. We take on six projects a year and stay with each one past the launch.
+						</p>
+						<p class="rise" style="--i: 1">
+							Everything we make is built to be run without us: identities a team can extend, sites
+							that stay fast, films cut to be watched twice.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="work" id="work">
+				<!-- Sticky, in a page that loops: it holds under the nav for as long as the work does. -->
+				<div class="pinline" aria-hidden="true">
+					<div class="wrap"><span>02 · Selected work</span><span>Six projects</span></div>
+				</div>
+				<div class="wrap" data-enter>
+					<p class="eyebrow"><b>02</b><span>Selected work</span></p>
+					<h2 class="slab">
+						<span><span>Work.</span></span>
+					</h2>
+				</div>
+				<div class="wrap grid">
+					<article class="card" style="--i: 0" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Northwind Energy</h3>
+						<p>Brand system, website</p>
+					</article>
+					<article class="card" style="--i: 1" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Tidewater Ferries</h3>
+						<p>Identity, wayfinding</p>
+					</article>
+					<article class="card" style="--i: 0" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Fieldbook</h3>
+						<p>Product design, launch film</p>
+					</article>
+					<article class="card" style="--i: 1" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Halvorsen Bikes</h3>
+						<p>Website, product film</p>
+					</article>
+					<article class="card" style="--i: 0" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Orbit Roasters</h3>
+						<p>Packaging, website</p>
+					</article>
+					<article class="card" style="--i: 1" data-enter>
+						<div class="ph" aria-hidden="true"></div>
+						<h3>Common Thread</h3>
+						<p>Campaign, titles</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="services" id="services" data-enter>
+				<div class="wrap">
+					<p class="eyebrow"><b>03</b><span>Services</span></p>
+					<h2 class="slab">
+						<span><span>What we do.</span></span>
+					</h2>
+					<div class="cols three">
+						<div class="service rise" style="--i: 0">
+							<h3 class="slab small">
+								<span><span>Brand</span></span>
+							</h3>
+							<ul>
+								<li>Strategy</li>
+								<li>Identity</li>
+								<li>Design systems</li>
+								<li>Guidelines</li>
+							</ul>
+						</div>
+						<div class="service rise" style="--i: 1">
+							<h3 class="slab small">
+								<span><span>Digital</span></span>
+							</h3>
+							<ul>
+								<li>Websites</li>
+								<li>Product design</li>
+								<li>Prototypes</li>
+								<li>Front-end</li>
+							</ul>
+						</div>
+						<div class="service rise" style="--i: 2">
+							<h3 class="slab small">
+								<span><span>Motion</span></span>
+							</h3>
+							<ul>
+								<li>Product film</li>
+								<li>Titles</li>
+								<li>Explainers</li>
+								<li>Social cuts</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="studio" id="studio">
+				<div class="wrap" data-enter>
+					<p class="eyebrow"><b>04</b><span>Studio</span></p>
+					<h2 class="slab">
+						<span><span>Nine of us,</span></span>
+						<span><span>one room.</span></span>
+					</h2>
+					<div class="cols">
+						<p class="rise lead" style="--i: 0">
+							Founded in 2014 by two designers and an editor. We work from one room in Lisbon and
+							from wherever the project is, and we keep the team small on purpose: the people you
+							meet are the people who do the work.
+						</p>
+						<p class="rise" style="--i: 1">
+							We say no to most things so we can say yes properly. If we take your project, it has
+							our full attention until it is done, and a phone number after.
+						</p>
+					</div>
+				</div>
+				<div class="wrap team" data-enter>
+					<figure class="person" style="--i: 0">
+						<div class="ph square" aria-hidden="true"></div>
+						<figcaption><b>Ana Duarte</b>Creative director</figcaption>
+					</figure>
+					<figure class="person" style="--i: 1">
+						<div class="ph square" aria-hidden="true"></div>
+						<figcaption><b>Tomas Lindqvist</b>Design lead</figcaption>
+					</figure>
+					<figure class="person" style="--i: 2">
+						<div class="ph square" aria-hidden="true"></div>
+						<figcaption><b>Mei Okafor</b>Motion</figcaption>
+					</figure>
+					<figure class="person" style="--i: 3">
+						<div class="ph square" aria-hidden="true"></div>
+						<figcaption><b>Rui Costa</b>Engineering</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="clients" id="clients" data-enter>
+				<div class="wrap">
+					<p class="eyebrow"><b>05</b><span>Clients</span></p>
+					<blockquote class="quote">
+						<p class="rise" style="--i: 0">
+							&ldquo;They treat a deadline like a design constraint. The site shipped on the day,
+							and it still looks like the day it shipped.&rdquo;
+						</p>
+						<footer class="rise" style="--i: 1">Head of Brand, Northwind Energy</footer>
+					</blockquote>
+					<ul class="logos rise" style="--i: 2">
+						<li>Northwind</li>
+						<li>Tidewater</li>
+						<li>Fieldbook</li>
+						<li>Halvorsen</li>
+						<li>Orbit</li>
+						<li>Common Thread</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="contact" id="contact" data-enter>
+				<div class="wrap">
+					<p class="eyebrow"><b>06</b><span>Contact</span></p>
+					<h2 class="slab">
+						<span><span>Let&rsquo;s make something</span></span>
+						<span><span>that keeps going.</span></span>
+					</h2>
+					<p class="rise lead" style="--i: 0">
+						Booking from October. Tell us what you are making and when it needs to exist.
+					</p>
+					<a class="button rise" style="--i: 1" href="mailto:hello@loopstudio.example">
+						hello@loopstudio.example
+					</a>
+				</div>
+			</section>
+		</main>
+
+		<!-- The footer: the hero again, so the lap ends on the frame it began on.
+		     One screen of it exactly, because the lap is what the body scrolls
+		     and this must be the last screen of that. -->
+		<div class="seam" id="seam" aria-hidden="true" inert></div>
+
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>
