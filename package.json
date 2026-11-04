@@ -4,9 +4,9 @@
 	"description": "Native infinite scroll without hijacking the browser: the page loops, an empty runway scrolls, and one coordinate drives everything on screen",
 	"license": "MIT",
 	"type": "module",
-	"repository": "github:webflow/wf-runway",
+	"repository": "github:webflow/runway",
 	"homepage": "https://runway-scroll.js.org",
-	"bugs": "https://github.com/webflow/wf-runway/issues",
+	"bugs": "https://github.com/webflow/runway/issues",
 	"keywords": [
 		"scroll",
 		"infinite-scroll",

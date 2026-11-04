@@ -57,7 +57,7 @@ package:
   a lap out so the seam is a cut, whether to let the library draw the page,
   when pacing is worth opting into, a loop in a box and its gate, and how to
   verify it in a browser. It is an [Agent Skill](https://agentskills.io), so it
-  can also be installed for your agent with `npx skills add webflow/wf-runway`.
+  can also be installed for your agent with `npx skills add webflow/runway`.
 - **The types**, `dist/index.d.ts`, `dist/probe.d.ts` and `dist/engine.d.ts`,
   with the contract of each option and member.
 - **The probe**, `runway-scroll/probe`: where the loop is, on screen, while you

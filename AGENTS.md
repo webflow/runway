@@ -24,7 +24,7 @@ node scripts/release.mjs x.y.z [--otp=…]   # from a clean main: verify, bump, 
 
 Node 22.12 or later, pnpm 11. `pnpm e2e` builds first (`--no-build` skips that), starts its own vite and Chrome and takes them down again; `CHROME` points it at a binary it can't find, and `--shots <dir>` saves screenshots. The find bar is the one thing it can't press: Ctrl+F is checked by hand. The release bumps `package.json`, the changelog and the guide's `library-version` together, and leaves the push to you.
 
-The docs and demo site lives in [webflow/wf-library-docs](https://github.com/webflow/wf-library-docs), which vendors `dist/` from this checkout (`npm run sync:runway` at that repo's root).
+The docs and demo site lives in [webflow/library-docs](https://github.com/webflow/library-docs), which vendors `dist/` from this checkout (`npm run sync:runway` at that repo's root).
 
 ## Where things are
 
