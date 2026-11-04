@@ -480,4 +480,4 @@ find bar is the one thing it cannot press: Ctrl+F is still checked by hand.
 
 ## License
 
-[MIT](LICENSE) © Webflow, Inc. Written by Josh Kirk.
+[MIT](LICENSE) © [Webflow, Inc](https://webflow.com/). Written by [Josh Kirk](https://x.com/joshgkirk).
