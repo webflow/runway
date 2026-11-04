@@ -3,6 +3,7 @@
 	"version": "0.4.0",
 	"description": "Native infinite scroll without hijacking the browser: the page loops, an empty runway scrolls, and one coordinate drives everything on screen",
 	"license": "MIT",
+	"author": "Josh Kirk (https://x.com/joshgkirk)",
 	"type": "module",
 	"repository": "github:webflow/runway",
 	"homepage": "https://runway-scroll.js.org",

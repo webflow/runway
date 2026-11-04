@@ -477,3 +477,7 @@ takes them down again;
 `--no-build` skips the build, `--shots <dir>` saves screenshots, and `CHROME`
 points it at a binary it cannot find. Run it after any change to the engine. The
 find bar is the one thing it cannot press: Ctrl+F is still checked by hand.
+
+## License
+
+[MIT](LICENSE) © Webflow, Inc. Written by Josh Kirk.
