@@ -6,7 +6,7 @@
 	"author": "Josh Kirk (https://x.com/joshgkirk)",
 	"type": "module",
 	"repository": "github:webflow/runway",
-	"homepage": "https://runway-scroll.js.org",
+	"homepage": "https://skyline.webflow.io/runway",
 	"bugs": "https://github.com/webflow/runway/issues",
 	"keywords": [
 		"scroll",
