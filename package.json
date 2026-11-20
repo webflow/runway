@@ -1,12 +1,11 @@
 {
-	"name": "runway-scroll",
+	"name": "@webflow/runway-scroll",
 	"version": "0.4.0",
 	"description": "Native infinite scroll without hijacking the browser: the page loops, an empty runway scrolls, and one coordinate drives everything on screen",
 	"license": "MIT",
 	"author": "Josh Kirk (https://x.com/joshgkirk)",
 	"type": "module",
 	"repository": "github:webflow/runway",
-	"homepage": "https://skyline.webflow.io/runway",
 	"bugs": "https://github.com/webflow/runway/issues",
 	"keywords": [
 		"scroll",

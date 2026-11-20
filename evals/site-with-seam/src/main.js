@@ -1,4 +1,4 @@
-import { RunwayScroll } from 'runway-scroll';
+import { RunwayScroll } from '@webflow/runway-scroll';
 import { fitTitle } from './title.js';
 
 document.querySelector('.footer__year').textContent = String(new Date().getFullYear());

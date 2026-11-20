@@ -4,7 +4,7 @@ Native infinite scroll without hijacking the browser. The page loops, an empty
 runway is what actually scrolls, and one coordinate drives everything on screen.
 
 ```ts
-import { RunwayScroll } from 'runway-scroll';
+import { RunwayScroll } from '@webflow/runway-scroll';
 
 const runway = new RunwayScroll({
 	frame: ({ t }) => draw(t) // 0 <= t < 800, on every frame the page moves
@@ -53,14 +53,14 @@ new RunwayScroll({
 Everything an AI coding agent needs to use runway-scroll well ships in the
 package:
 
-- **The guide**, `node_modules/runway-scroll/skills/runway-scroll/`: how to lay
+- **The guide**, `node_modules/@webflow/runway-scroll/skills/runway-scroll/`: how to lay
   a lap out so the seam is a cut, whether to let the library draw the page,
   when pacing is worth opting into, a loop in a box and its gate, and how to
   verify it in a browser. It is an [Agent Skill](https://agentskills.io), so it
   can also be installed for your agent with `npx skills add webflow/runway`.
 - **The types**, `dist/index.d.ts`, `dist/probe.d.ts` and `dist/engine.d.ts`,
   with the contract of each option and member.
-- **The probe**, `runway-scroll/probe`: where the loop is, on screen, while you
+- **The probe**, `@webflow/runway-scroll/probe`: where the loop is, on screen, while you
   build it.
 
 The prompts in
@@ -77,7 +77,7 @@ project's `AGENTS.md` or `CLAUDE.md`:
 ## The loop
 
 This site loops with runway-scroll. Before changing how a page scrolls or adding a loop, read
-`node_modules/runway-scroll/skills/runway-scroll/SKILL.md` and follow it. The page's place is `t`,
+`node_modules/@webflow/runway-scroll/skills/runway-scroll/SKILL.md` and follow it. The page's place is `t`,
 never `scrollY`, which is the runway's offset; the lap ends on a copy of its first screen, so the
 seam is a cut; and a loop inside the page stays behind a gate.
 
@@ -90,12 +90,12 @@ seam is a cut; and a loop inside the page stays behind a gate.
   smooths it, folds it, and writes it back only when that cannot be seen. Takes
   the window by default, or any element that scrolls (`scroller`), for a loop
   inside a box. Draws the page too, if it is given the body (`content`).
-- **`RunwayEngine`** (`runway-scroll/engine`). The same loop for a page that
+- **`RunwayEngine`** (`@webflow/runway-scroll/engine`). The same loop for a page that
   runs its own frame loop and sets its own lap, in px: [A host of its
   own](#a-host-of-its-own-runway-scrollengine).
 - **`wrap`, `recenterDelta`, `nearestCopyDelta`** (`runway-scroll`). The arithmetic,
   pure and tested on its own.
-- **`mountProbe`** (`runway-scroll/probe`). A draggable instrument showing the lap
+- **`mountProbe`** (`@webflow/runway-scroll/probe`). A draggable instrument showing the lap
   with its sections and the runway with the copy you stand on; click a
   section's band and the loop goes there. It asks for frames only while the
   page moves, folds down to its readout, and keeps where it was dragged and
@@ -149,7 +149,7 @@ or a finger takes over wherever it has got to, and another `scrollTo` replaces
 it.
 
 ```ts
-import { mountProbe } from 'runway-scroll/probe';
+import { mountProbe } from '@webflow/runway-scroll/probe';
 
 const probe = mountProbe(runway, {
 	sections: '#lap > section', // default `section`
@@ -292,7 +292,7 @@ from `tPx`, and the engine says when it needs a frame, so the loop still runs
 only while something moves:
 
 ```js
-import { RunwayEngine } from 'runway-scroll/engine';
+import { RunwayEngine } from '@webflow/runway-scroll/engine';
 
 let raf = 0;
 const wake = () => (raf ||= requestAnimationFrame(loop));
@@ -451,7 +451,7 @@ canvas can be drawn in step with, and that the platform still scrolls.
 
 ## Install
 
-    pnpm add runway-scroll
+    pnpm add @webflow/runway-scroll
 
 `pnpm release 0.3.0` verifies, bumps (the guide's `library-version` too), tags
 and publishes to npm; the push is left to you, and `main` carries no `dist/`.
@@ -481,3 +481,5 @@ find bar is the one thing it cannot press: Ctrl+F is still checked by hand.
 ## License
 
 [MIT](LICENSE) © [Webflow, Inc](https://webflow.com/). Written by [Josh Kirk](https://x.com/joshgkirk).
+
+The MIT license covers the code in this repository. It does not grant any rights to the Webflow name, the Webflow logo, or Webflow's fonts, which are trademarks or proprietary assets of Webflow, Inc.

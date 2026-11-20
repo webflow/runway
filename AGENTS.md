@@ -6,7 +6,7 @@ If you are here to _use_ runway-scroll in a site, this is the wrong file: read `
 
 ## Project overview
 
-runway-scroll is native infinite scroll without hijacking the browser. The browser scrolls an empty runway a million pixels tall, in whole laps, every offset is folded onto one lap, and one coordinate, `t`, drives everything on screen; given the body, the library draws the page itself, by scrolling it. The package is `RunwayScroll`, the arithmetic it runs on (`wrap`, `recenterDelta`, `nearestCopyDelta`), the probe (`runway-scroll/probe`), an instrument that shows the fold and the runway, and `RunwayEngine` (`runway-scroll/engine`), the same loop for a page with a frame loop and a lap of its own. Loop Studio, in `examples/vanilla`, is a site that happens to loop.
+runway-scroll is native infinite scroll without hijacking the browser. The browser scrolls an empty runway a million pixels tall, in whole laps, every offset is folded onto one lap, and one coordinate, `t`, drives everything on screen; given the body, the library draws the page itself, by scrolling it. The package is `RunwayScroll`, the arithmetic it runs on (`wrap`, `recenterDelta`, `nearestCopyDelta`), the probe (`@webflow/runway-scroll/probe`), an instrument that shows the fold and the runway, and `RunwayEngine` (`@webflow/runway-scroll/engine`), the same loop for a page with a frame loop and a lap of its own. Loop Studio, in `examples/vanilla`, is a site that happens to loop.
 
 ## Commands
 
@@ -33,9 +33,9 @@ The docs and demo site lives in [webflow/library-docs](https://github.com/webflo
 | `src/index.ts`          | The `runway-scroll` entry. Nothing in it touches the DOM at import time.                                                  |
 | `src/runway.ts`         | `RunwayScroll`, its options and types: a thin wrapper over the core, on the browser's frames.                             |
 | `src/core.ts`           | The loop: the runway, the fold, rest, pacing, glides, and drawing the body. Its seams: the clock, the lap, freeze.        |
-| `src/engine.ts`         | `runway-scroll/engine`: `RunwayEngine`, the core on a host's frames and a host's element, in px.                          |
+| `src/engine.ts`         | `@webflow/runway-scroll/engine`: `RunwayEngine`, the core on a host's frames and a host's element, in px.                 |
 | `src/loop.ts`           | The arithmetic: `wrap`, `recenterDelta`, `nearestCopyDelta`, `lapsFor`, and `LOOPS`, `RUNWAY_PX` and `LAP_VH`.            |
-| `src/probe.ts`          | `runway-scroll/probe`.                                                                                                    |
+| `src/probe.ts`          | `@webflow/runway-scroll/probe`.                                                                                           |
 | `src/*.test.ts`         | The engine against fakes: a scrolling box, the body, the window, `ResizeObserver` and the frame clock.                    |
 | `test/guide.test.ts`    | Holds the guide to the code.                                                                                              |
 | `skills/runway-scroll/` | The guide an integrating agent reads, shipped in the package.                                                             |

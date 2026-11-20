@@ -38,7 +38,7 @@ These are the rules the runway-scroll docs site and Loop Studio, the library's o
 
 ## Frames
 
-18. **Frames only while something moves.** Draw from `frame`: it's called while the loop moves or settles, the last time with a velocity of 0, and not at all while it's still, so a still page asks for no frames. An effect still settling once those stop, a lag closing, asks for frames of its own until it has, and then stops. Never a `requestAnimationFrame` loop that runs whether or not anything moves; a scene that already has a frame loop drives `runway-scroll/engine` from it, and asks for the next frame only when the engine or the scene needs one.
+18. **Frames only while something moves.** Draw from `frame`: it's called while the loop moves or settles, the last time with a velocity of 0, and not at all while it's still, so a still page asks for no frames. An effect still settling once those stop, a lag closing, asks for frames of its own until it has, and then stops. Never a `requestAnimationFrame` loop that runs whether or not anything moves; a scene that already has a frame loop drives `@webflow/runway-scroll/engine` from it, and asks for the next frame only when the engine or the scene needs one.
 19. **Measure on a resize, never in `frame`.** The lap, each section and each element with a pace of its own are measured once, from layout, and again when the box or the lap changes size. `frame` does arithmetic on `t` and writes transforms. It reads no layout.
 
 ## Motion as an option

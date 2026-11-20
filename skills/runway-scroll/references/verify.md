@@ -5,7 +5,7 @@ How to tell a loop works before saying it does. Most of what goes wrong with one
 ## Turn the probe on
 
 ```js
-import { mountProbe } from 'runway-scroll/probe';
+import { mountProbe } from '@webflow/runway-scroll/probe';
 
 const probe = mountProbe(runway, { sections: 'main > section', corner: 'bottom-right' });
 ```
@@ -32,7 +32,7 @@ Take the probe out, or keep it to development and say so in your report; the sam
 ```js
 if (import.meta.env.DEV) {
 	window.runway = runway;
-	const { mountProbe } = await import('runway-scroll/probe');
+	const { mountProbe } = await import('@webflow/runway-scroll/probe');
 	mountProbe(runway, { sections: 'main > section', corner: 'bottom-right' });
 }
 ```

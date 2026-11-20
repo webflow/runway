@@ -15,8 +15,8 @@
  * and which blocks have entered.
  */
 
-import { RunwayScroll } from 'runway-scroll';
-import { mountProbe } from 'runway-scroll/probe';
+import { RunwayScroll } from '@webflow/runway-scroll';
+import { mountProbe } from '@webflow/runway-scroll/probe';
 import './style.css';
 
 /** A block enters once its top is this far down the screen, as a fraction of a screen. */
