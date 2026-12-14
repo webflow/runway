@@ -23,7 +23,7 @@ importers:
 
   examples/vanilla:
     dependencies:
-      runway-scroll:
+      '@webflow/runway-scroll':
         specifier: workspace:*
         version: link:../..
     devDependencies:

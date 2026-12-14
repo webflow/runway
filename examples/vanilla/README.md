@@ -19,4 +19,4 @@ the browser can find, focus and jump to anything in it. A lap is what the body
 scrolls, pixel for pixel. The hero is cloned once after the last section, into
 a seam exactly one screen tall, so the lap ends on the frame it began on, and a
 block enters when the coordinate brings it into view. Nothing is observed. The
-panel in the corner is `runway-scroll/probe`.
+panel in the corner is `@webflow/runway-scroll/probe`.

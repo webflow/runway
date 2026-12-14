@@ -3,7 +3,7 @@ name: runway-scroll
 description: Native infinite scroll with runway-scroll, a page that loops so scrolling past the end comes round to the start with no jump, or a loop inside a box on the page. Use this whenever a project has runway-scroll installed, or the user asks for an infinite or endless scroll that comes round, a page that loops or never ends, a footer that runs back into the hero, a loop in a box or a nested scroll that never ends, parallax or lag inside a loop, or help with a looping page that jumps where it comes round, stops at the end, loses its place on reload, cuts a fling short on a phone or traps the wheel, even if they never name runway-scroll. Not for a feed that loads more items as it nears its end. It covers laying the lap out so the seam is a cut, letting the library draw the page or drawing it from one coordinate, pacing, gating a nested loop, and verifying it in a browser. Read it before writing any of it, since scroll code written from memory fights the browser.
 license: MIT
 metadata:
-  library: runway-scroll
+  library: '@webflow/runway-scroll'
   library-version: '0.4.0'
 ---
 
@@ -11,16 +11,16 @@ metadata:
 
 runway-scroll makes a page, or a box on it, loop: scroll past the end and you are back at the start, with no jump. The browser scrolls natively. What it scrolls is an empty runway a million pixels tall, in whole laps, that the library puts in, every offset along it is folded onto one lap, and one coordinate, `t`, says where along the lap the page is. Nothing cancels a wheel or a touch, and nothing paces the page unless asked. So what makes a loop look right is how its lap is laid out and who draws it, which is most of this guide.
 
-Links below are relative to this file. A path that starts with `node_modules/` is from the project root: with the package installed, this folder is `node_modules/runway-scroll/skills/runway-scroll/`, and the reference is `node_modules/runway-scroll/README.md`.
+Links below are relative to this file. A path that starts with `node_modules/` is from the project root: with the package installed, this folder is `node_modules/@webflow/runway-scroll/skills/runway-scroll/`, and the reference is `node_modules/@webflow/runway-scroll/README.md`.
 
 ## First
 
 1. **Check the fit.** A page or a box that comes round: past its end is its start. Not a feed that loads more as it nears its end, and not a carousel stepped by buttons. On a site with a client-side router, run one loop per page: start it once the page's transition has played out, and destroy it before the router takes a click or a history step, so the scroll position the router keeps is the page's place and not the runway's offset.
-2. **Read the types** for exact signatures: `node_modules/runway-scroll/dist/index.d.ts` and the file it imports, where the class is declared, and `node_modules/runway-scroll/dist/probe.d.ts`.
+2. **Read the types** for exact signatures: `node_modules/@webflow/runway-scroll/dist/index.d.ts` and the file it imports, where the class is declared, and `node_modules/@webflow/runway-scroll/dist/probe.d.ts`.
 3. **Mount the probe** while you work. It shows the lap with its sections, and the runway with the copy the scroller is on: [`references/verify.md`](references/verify.md) says how to read it, and how to keep it out of what ships.
 
    ```js
-   import { mountProbe } from 'runway-scroll/probe';
+   import { mountProbe } from '@webflow/runway-scroll/probe';
 
    mountProbe(runway, { sections: 'main > section' });
    ```
@@ -58,7 +58,7 @@ Links below are relative to this file. A path that starts with `node_modules/` i
 2. **Fill the seam, then construct it, once, after the DOM.** The lap is measured, not declared, so the copy goes in first. Its ids are taken out, so style the first screen by class, not by `id`, or the copy won't look like it; and a script that changes the first screen once the page is up has to change the copy too. A clone of a canvas has no picture, and a clone of a video plays from its start: whatever draws the original draws its copy too ([What breaks a loop](#what-breaks-a-loop)). A module script runs once the document is parsed, which is late enough; before the body exists, the constructor throws.
 
    ```js
-   import { RunwayScroll } from 'runway-scroll';
+   import { RunwayScroll } from '@webflow/runway-scroll';
 
    const copy = document.getElementById('hero').cloneNode(true);
    for (const el of [copy, ...copy.querySelectorAll('[id]')]) el.removeAttribute('id');
@@ -111,7 +111,7 @@ Links below are relative to this file. A path that starts with `node_modules/` i
 - **Anything else in flow, where the loop draws the page.** It lengthens the lap. `fixed` and `absolute` don't.
 - **Reading `scrollY` or `document.documentElement.scrollTop`.** That is the runway's offset, laps away from the page's place. Read `t` or `runway.tPx`.
 - **Writing the window's scroll yourself.** Its offset is the runway's, so a place on the page isn't a place to write there, and a write during a coast ends iOS momentum. Use `runway.scrollTo()` or `runway.scrollToPx()`, from a click, never in the middle of a fling.
-- **A box that scrolls across, in a page the loop draws, with what it holds on no layer of its own.** On iOS it's a scroll view, and for the frame where the loop writes the window's offset (at rest, by whole laps) it shows nothing: a code block's code blinks out. Give its content `will-change: opacity` (`pre > code`, a wide table), as in `node_modules/runway-scroll/README.md`.
+- **A box that scrolls across, in a page the loop draws, with what it holds on no layer of its own.** On iOS it's a scroll view, and for the frame where the loop writes the window's offset (at rest, by whole laps) it shows nothing: a code block's code blinks out. Give its content `will-change: opacity` (`pre > code`, a wide table), as in `node_modules/@webflow/runway-scroll/README.md`.
 - **A `sticky` stage inside a box.** `sticky` places by layout, and the lap is moved by a transform, which layout doesn't see: the stage never sticks, and rides through with its section. Pin it by transform ([`references/box.md`](references/box.md)). Where the loop draws the page, `sticky` works: the body really is scrolled.
 - **A box without a definite height.** The runway is a percentage of it, so the lap measures 0 and `frame` is never called.
 - **A loop inside the page with no gate.** A wheel on its way down the page stops in it, and stays.
@@ -122,12 +122,12 @@ Links below are relative to this file. A path that starts with `node_modules/` i
 
 ## What to read when
 
-| When                                                                          | Read                                                            |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Laying a page out, choosing who draws, what drawing the body costs            | This file, and `node_modules/runway-scroll/README.md`           |
-| A loop in a box: its gate, pinned stages, parallax or lag, a reel in the loop | [`references/box.md`](references/box.md)                        |
-| How it should feel: the lap, pacing, glides, reduced motion                   | [`references/taste.md`](references/taste.md)                    |
-| Before saying it's done, and whenever it misbehaves                           | [`references/verify.md`](references/verify.md)                  |
-| The fold, rest and the three coordinates                                      | `node_modules/runway-scroll/README.md`, "How it works"          |
-| The site already runs a frame loop (WebGL) or its lap isn't eight screens     | `node_modules/runway-scroll/README.md`, "A host of its own"     |
-| An exact signature or default                                                 | `node_modules/runway-scroll/dist/index.d.ts`, `dist/probe.d.ts` |
+| When                                                                          | Read                                                                     |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Laying a page out, choosing who draws, what drawing the body costs            | This file, and `node_modules/@webflow/runway-scroll/README.md`           |
+| A loop in a box: its gate, pinned stages, parallax or lag, a reel in the loop | [`references/box.md`](references/box.md)                                 |
+| How it should feel: the lap, pacing, glides, reduced motion                   | [`references/taste.md`](references/taste.md)                             |
+| Before saying it's done, and whenever it misbehaves                           | [`references/verify.md`](references/verify.md)                           |
+| The fold, rest and the three coordinates                                      | `node_modules/@webflow/runway-scroll/README.md`, "How it works"          |
+| The site already runs a frame loop (WebGL) or its lap isn't eight screens     | `node_modules/@webflow/runway-scroll/README.md`, "A host of its own"     |
+| An exact signature or default                                                 | `node_modules/@webflow/runway-scroll/dist/index.d.ts`, `dist/probe.d.ts` |

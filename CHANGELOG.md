@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The package's `homepage` is its GitHub README until the docs site launches.
+
+## [0.4.0] - 2026-11-20
+
+### Changed
+
+- The package is published as `@webflow/runway-scroll`. Import from `@webflow/runway-scroll`,
+  `@webflow/runway-scroll/engine` and `@webflow/runway-scroll/probe`.
+
 ### Added
 
 - `runway-scroll/engine`: `RunwayEngine`, the loop for a page that runs its own

@@ -140,7 +140,7 @@ The box's height, `min(78svh, 760px)`, is the docs site's, on a phone too: there
 The paper moves by transform, so this is the cheap way to draw: compositing, no repaint. A lap of the runway is eight of the box's screens, and the lap drawn is however tall its sections make it, so the paper is moved by the fraction of the lap, `t / runway.lapVh`, of the lap's own height. That height is measured once, and again when the box or the lap changes size; `frame` reads no layout.
 
 ```js
-import { RunwayScroll } from 'runway-scroll';
+import { RunwayScroll } from '@webflow/runway-scroll';
 
 const el = document.querySelector('.loop');
 const box = el.querySelector('.loop__box');
@@ -303,7 +303,7 @@ An element in the lap can move at its own pace: slower than the lap, so it seems
 Each is drawn at its nearest copy of the lap, as if the lap were drawn again above and below, so whatever drifts across the seam is on both sides of it and the seam is still a cut. The cap's copy of an element that moves is hidden: the elements from the start of the lap are drawn there instead. Give each one `will-change: transform`. With reduced motion there are none: every speed is 1 and every lag 0, which is where the paper puts each element already ([`taste.md`](taste.md#motion-as-an-option), rule 21).
 
 ```js
-import { nearestCopyDelta } from 'runway-scroll';
+import { nearestCopyDelta } from '@webflow/runway-scroll';
 
 // With reduced motion nothing moves at its own pace, so there's nothing to draw, and the cap's
 // copies stay
@@ -424,7 +424,7 @@ Wherever the lap's place is worked out from `t` (pinned stages, parallax and lag
 A lap of the runway is eight of the box's screens, and `t` only says where in one of those the loop is. A paper lap of sixteen screens that should move at the scroll's pace is two laps of the runway: keep its place by following `t` the short way round, which a whole-lap fold doesn't move.
 
 ```js
-import { RunwayScroll, nearestCopyDelta } from 'runway-scroll';
+import { RunwayScroll, nearestCopyDelta } from '@webflow/runway-scroll';
 
 const laps = 2; // laps of the runway to one lap of the paper
 let place = 0; // along the paper's lap, in loop-vh: 0 to laps × lapVh

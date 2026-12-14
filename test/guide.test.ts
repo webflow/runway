@@ -66,9 +66,12 @@ const walk = (dir: string): string[] =>
 		return statSync(join(root, path)).isDirectory() ? walk(path) : [path];
 	});
 
-/** The source behind a package entry: `runway-scroll/probe` is `src/probe.ts`. */
+/** The source behind a package entry: `@webflow/runway-scroll/probe` is `src/probe.ts`. */
 function load(specifier: string): Promise<Record<string, unknown>> {
-	const name = specifier === 'runway-scroll' ? 'index' : specifier.slice('runway-scroll/'.length);
+	const name =
+		specifier === '@webflow/runway-scroll'
+			? 'index'
+			: specifier.slice('@webflow/runway-scroll/'.length);
 	return import(join(root, 'src', `${name}.ts`)) as Promise<Record<string, unknown>>;
 }
 
@@ -170,7 +173,7 @@ describe('SKILL.md', () => {
 
 	it('has the fields the Agent Skills spec asks for', () => {
 		expect(field('name')).toBe('runway-scroll');
-		expect(field('name')).toBe(pkg.name);
+		expect(field('name')).toBe(pkg.name.split('/').pop());
 		expect(skill.split(sep).at(-1)).toBe(field('name'));
 		expect(field('description').length).toBeGreaterThan(0);
 		expect(field('description').length).toBeLessThanOrEqual(1024);
@@ -218,9 +221,9 @@ describe('the guide', () => {
 			)
 		);
 		const paths = new Set(
-			[...`${guide}\n${readme}`.matchAll(/node_modules\/runway-scroll\/([\w./-]*[\w/])/g)].map(
-				(m) => m[1]!
-			)
+			[
+				...`${guide}\n${readme}`.matchAll(/node_modules\/@webflow\/runway-scroll\/([\w./-]*[\w/])/g)
+			].map((m) => m[1]!)
 		);
 		expect(paths.size).toBeGreaterThan(0);
 
@@ -243,7 +246,9 @@ describe('the guide', () => {
 
 	it('imports what the entries export', async () => {
 		const imports = [
-			...`${guide}\n${readme}`.matchAll(/import \{([^}]+)\} from '(runway-scroll(?:\/[a-z]+)?)'/g)
+			...`${guide}\n${readme}`.matchAll(
+				/import \{([^}]+)\} from '(@webflow\/runway-scroll(?:\/[a-z]+)?)'/g
+			)
 		];
 		expect(imports.length).toBeGreaterThan(0);
 
@@ -355,7 +360,9 @@ describe('prompts.json', () => {
 
 	it('points every prompt at the guide', () => {
 		for (const prompt of prompts)
-			expect(prompt.text, prompt.id).toContain('node_modules/runway-scroll/skills/runway-scroll/');
+			expect(prompt.text, prompt.id).toContain(
+				'node_modules/@webflow/runway-scroll/skills/runway-scroll/'
+			);
 	});
 
 	// The runs that prove a prompt: evals/.
@@ -403,7 +410,7 @@ describe('README.md', () => {
 	});
 
 	it('points at the guide', () => {
-		expect(readme).toContain('node_modules/runway-scroll/skills/runway-scroll/');
+		expect(readme).toContain('node_modules/@webflow/runway-scroll/skills/runway-scroll/');
 		expect(readme).toContain('skills/runway-scroll/assets/prompts.json');
 	});
 

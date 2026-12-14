@@ -380,9 +380,10 @@ function installed() {
 	} catch {}
 
 	const spec =
-		manifest.dependencies?.['runway-scroll'] ?? manifest.devDependencies?.['runway-scroll'];
+		manifest.dependencies?.['@webflow/runway-scroll'] ??
+		manifest.devDependencies?.['@webflow/runway-scroll'];
 	const guide = existsSync(
-		join(project, 'node_modules/runway-scroll/skills/runway-scroll/SKILL.md')
+		join(project, 'node_modules/@webflow/runway-scroll/skills/runway-scroll/SKILL.md')
 	);
 	// prepare.mjs installs one of two tarballs: the package as published, with
 	// its guide, or as it was before the guide existed, without.
