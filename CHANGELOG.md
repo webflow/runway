@@ -6,7 +6,7 @@
 
 - The prompts that install the library, `add` and `box`, name its package, `@webflow/runway-scroll`,
   where they said "install it". The library isn't on npm by its short name, which anyone can
-  publish. They have no `proven` date until each has been run with its new words.
+  publish. Both have passed a run with their new words.
 - The README names each entry point by the package, "A host of its own" in its heading, and the
   guide gives scrubreel's guide where npm puts it, under `node_modules/@webflow/scrubreel/`.
 

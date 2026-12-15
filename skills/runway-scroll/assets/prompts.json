@@ -6,13 +6,13 @@
 			"id": "add",
 			"title": "Make the page loop",
 			"text": "Make this site's page loop with runway-scroll: scrolling past the end comes round to the start with no jump, and the page still scrolls natively. If runway-scroll isn't installed, install @webflow/runway-scroll. Then read node_modules/@webflow/runway-scroll/skills/runway-scroll/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
-			"proven": null
+			"proven": "2026-12-15"
 		},
 		{
 			"id": "box",
 			"title": "A loop in a box",
 			"text": "Turn [the element] on this page into a loop in a box with runway-scroll: it scrolls round and round inside the page, and the page around it still scrolls. If runway-scroll isn't installed, install @webflow/runway-scroll. Then read node_modules/@webflow/runway-scroll/skills/runway-scroll/SKILL.md and follow it, its gate included. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
-			"proven": null
+			"proven": "2026-12-15"
 		},
 		{
 			"id": "fix-seam",
