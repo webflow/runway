@@ -28,7 +28,7 @@ node evals/grade.mjs /tmp/runway-evals/iteration-1/add/with_skill/project 5501 a
 
 When a with-skill run passes, set that prompt's `proven` date in `prompts.json`, and show it in the README's "Hand it to an agent" word for word. The grader needs Chrome installed; it drives it through the `playwright-core` in the project.
 
-No prompt has been run yet: every `proven` is `null`.
+`add` and `box` wait for a run, their `proven` `null`: they name the package to install, `@webflow/runway-scroll`, where the runs below were of prompts that said "install it". `fix-seam` installs nothing and keeps its date.
 
 ## The runs of 2026-10-08
 

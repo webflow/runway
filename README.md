@@ -86,14 +86,14 @@ seam is a cut; and a loop inside the page stays behind a gate.
 
 ## What is in it
 
-- **`RunwayScroll`** (`runway-scroll`). Puts a runway in, reads the offset,
+- **`RunwayScroll`** (`@webflow/runway-scroll`). Puts a runway in, reads the offset,
   smooths it, folds it, and writes it back only when that cannot be seen. Takes
   the window by default, or any element that scrolls (`scroller`), for a loop
   inside a box. Draws the page too, if it is given the body (`content`).
 - **`RunwayEngine`** (`@webflow/runway-scroll/engine`). The same loop for a page that
   runs its own frame loop and sets its own lap, in px: [A host of its
-  own](#a-host-of-its-own-runway-scrollengine).
-- **`wrap`, `recenterDelta`, `nearestCopyDelta`** (`runway-scroll`). The arithmetic,
+  own](#a-host-of-its-own-webflowrunway-scrollengine).
+- **`wrap`, `recenterDelta`, `nearestCopyDelta`** (`@webflow/runway-scroll`). The arithmetic,
   pure and tested on its own.
 - **`mountProbe`** (`@webflow/runway-scroll/probe`). A draggable instrument showing the lap
   with its sections and the runway with the copy you stand on; click a
@@ -281,7 +281,7 @@ put in the body in flow lengthens the lap; `fixed` and `absolute` do not.
 It is the body, in the window, in standards mode, and it throws for anything
 else before it touches a style. A loop inside a box draws itself from `frame`.
 
-## A host of its own: runway-scroll/engine
+## A host of its own: @webflow/runway-scroll/engine
 
 A page that already runs a frame loop, for a WebGL scene or a canvas, and has
 a lap of its own rather than eight screens, takes the loop as `RunwayEngine`.

@@ -322,6 +322,28 @@ describe('the guide', () => {
 			expect(times, phrase).toContain(Number(ms));
 	});
 
+	// npm has the family's packages under @webflow/ only, and anyone can publish the short names: an
+	// agent sent to one could install someone else's. The doc comments in src/ ship too.
+	it('names the packages under their scope', () => {
+		const short = '(?:pjax-max|scrubreel|runway-scroll|viewlines|gridstone)';
+		const unscoped = new RegExp(
+			[
+				`\\b(?:from|import|require)\\s*\\(?\\s*['"\`]${short}(?=['"\`/])`,
+				`\\b(?:npm|pnpm|yarn|bun) (?:i|install|add)\\b[^\\n\`;,]*?\\s${short}(?![\\w/-])`,
+				`(?:unpkg\\.com|jsdelivr\\.net/npm|esm\\.sh|node_modules)/${short}(?![\\w-])`,
+				`(?<![\\w/@.-])${short}/\\w+`
+			].join('|'),
+			'g'
+		);
+		const files = [
+			...walk(join('skills', 'runway-scroll')),
+			...walk('src').filter((file) => !file.endsWith('.test.ts')),
+			'README.md',
+			'AGENTS.md'
+		];
+		for (const file of files) expect(read(root, file).match(unscoped), file).toBeNull();
+	});
+
 	// runway-scroll needs no GSAP, so nothing it ships names it, nor any release that isn't out but
 	// its own.
 	it('names no GSAP, and no prerelease but its own', () => {
@@ -363,6 +385,13 @@ describe('prompts.json', () => {
 			expect(prompt.text, prompt.id).toContain(
 				'node_modules/@webflow/runway-scroll/skills/runway-scroll/'
 			);
+	});
+
+	it('names the package to install, where it says to install', () => {
+		const installing = prompts.filter((p) => p.text.includes("isn't installed"));
+		expect(installing.length).toBeGreaterThan(0);
+		for (const prompt of installing)
+			expect(prompt.text, prompt.id).toContain(`isn't installed, install ${pkg.name}.`);
 	});
 
 	// The runs that prove a prompt: evals/.
