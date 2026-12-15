@@ -453,8 +453,10 @@ canvas can be drawn in step with, and that the platform still scrolls.
 
     pnpm add @webflow/runway-scroll
 
-`pnpm release 0.3.0` verifies, bumps (the guide's `library-version` too), tags
-and publishes to npm; the push is left to you, and `main` carries no `dist/`.
+A release is a pull request, then a publish. `pnpm release prepare x.y.z`
+verifies, bumps (the guide's `library-version` too) and commits to a branch of
+its own; once that is merged, `pnpm release publish` verifies `main`, publishes
+it to npm and tags it. The pushes are left to you, and `main` carries no `dist/`.
 
 ## Development
 

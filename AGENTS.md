@@ -19,10 +19,11 @@ pnpm format        # prettier --write .
 pnpm test          # vitest: the engine against fakes (src/*.test.ts), and the guide (test/guide.test.ts)
 pnpm e2e           # Loop Studio in headless Chrome over the DevTools protocol
 pnpm --dir examples/vanilla dev
-node scripts/release.mjs x.y.z [--otp=…]   # from a clean main: verify, bump, publish to npm, commit and tag
+node scripts/release.mjs prepare x.y.z   # from a clean main: verify, bump and commit on a release-x.y.z branch, for a pull request
+node scripts/release.mjs publish         # once that is merged, from a clean main: verify, publish to npm, tag
 ```
 
-Node 22.12 or later, pnpm 11. `pnpm e2e` builds first (`--no-build` skips that), starts its own vite and Chrome and takes them down again; `CHROME` points it at a binary it can't find, and `--shots <dir>` saves screenshots. The find bar is the one thing it can't press: Ctrl+F is checked by hand. The release bumps `package.json`, the changelog and the guide's `library-version` together, and leaves the push to you.
+Node 22.12 or later, pnpm 11. `pnpm e2e` builds first (`--no-build` skips that), starts its own vite and Chrome and takes them down again; `CHROME` points it at a binary it can't find, and `--shots <dir>` saves screenshots. The find bar is the one thing it can't press: Ctrl+F is checked by hand. `prepare` bumps `package.json`, the changelog and the guide's `library-version` together, and each step leaves its push to you.
 
 The docs and demo site lives in [webflow/library-docs](https://github.com/webflow/library-docs), which vendors `dist/` from this checkout (`npm run sync:runway` at that repo's root).
 
