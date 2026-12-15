@@ -31,7 +31,7 @@ The docs and demo site lives in [webflow/library-docs](https://github.com/webflo
 
 |                         |                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`          | The `runway-scroll` entry. Nothing in it touches the DOM at import time.                                                  |
+| `src/index.ts`          | The `@webflow/runway-scroll` entry. Nothing in it touches the DOM at import time.                                         |
 | `src/runway.ts`         | `RunwayScroll`, its options and types: a thin wrapper over the core, on the browser's frames.                             |
 | `src/core.ts`           | The loop: the runway, the fold, rest, pacing, glides, and drawing the body. Its seams: the clock, the lap, freeze.        |
 | `src/engine.ts`         | `@webflow/runway-scroll/engine`: `RunwayEngine`, the core on a host's frames and a host's element, in px.                 |

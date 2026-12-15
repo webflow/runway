@@ -443,7 +443,7 @@ const runway = new RunwayScroll({
 
 ## A reel in the loop
 
-Each section's progress is what scrubreel scrubs a video by, and its distance is what scrubreel's pool keeps decoders by. Don't bind a reel to the box's scroll: what the box scrolls is the runway. Set scrubreel up as its own guide says (`node_modules/scrubreel/skills/scrubreel/SKILL.md` once it's installed), one reel to a section's stage, with `measure: false`, and hand it both from the frame:
+Each section's progress is what scrubreel scrubs a video by, and its distance is what scrubreel's pool keeps decoders by. Don't bind a reel to the box's scroll: what the box scrolls is the runway. Set scrubreel up as its own guide says (`node_modules/@webflow/scrubreel/skills/scrubreel/SKILL.md` once it's installed), one reel to a section's stage, with `measure: false`, and hand it both from the frame:
 
 ```js
 // After draw() has worked out each section's progress and distance, s.id being its reel
