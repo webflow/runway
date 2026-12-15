@@ -28,7 +28,17 @@ node evals/grade.mjs /tmp/runway-evals/iteration-1/add/with_skill/project 5501 a
 
 When a with-skill run passes, set that prompt's `proven` date in `prompts.json`, and show it in the README's "Hand it to an agent" word for word. The grader needs Chrome installed; it drives it through the `playwright-core` in the project.
 
-`add` and `box` wait for a run, their `proven` `null`: they name the package to install, `@webflow/runway-scroll`, where the runs below were of prompts that said "install it". `fix-seam` installs nothing and keeps its date.
+## The runs of 2026-12-15
+
+`add` and `box` again, with the guide, as they now name the package to install, `@webflow/runway-scroll`, where they said "install it". `fix-seam` installs nothing, so its words and its date are as they were. By Claude Opus 5.5 in fresh sessions, started with `--safe-mode` and no MCP servers.
+
+| Prompt | With the guide                  |
+| ------ | ------------------------------- |
+| `add`  | 25/25, 3 min, 50k tokens, $0.60 |
+| `box`  | 29/29, 4 min, 72k, $0.89        |
+
+- The package was in both projects already, as `prepare.mjs` puts it there, and both reports say so: neither run had to follow the new words.
+- Reports run 531 and 578 words.
 
 ## The runs of 2026-10-08
 
