@@ -51,6 +51,7 @@ The README's "How it works, and why it is shaped this way" is where the reasonin
 
 ## Conventions
 
+- **Every change starts on a new branch off `main` and is finished as a pull request into `main`.** Nothing is committed to `main` itself. Make the branch before the first edit, from `main` as GitHub has it (fetch first).
 - **A doc comment on an exported symbol is for someone using the library, not someone maintaining it.** It states the contract: what it does, its unit and default, what the caller must or mustn't do. Plain prose, no `@param` tags. The build isn't minified, so every doc comment in `src/` ships in `dist/`: in `dist/*.js`, a private member's included, and on exports in the `.d.ts`. A `//` comment stays in `src/`: there are no source maps to carry it. Reasoning a maintainer needs goes in the README's "How it works", pinned by a test, rather than in a doc comment.
 - **The README is the reference**, and ships with the package. When behavior changes, change it, the doc comments and `skills/runway-scroll/` together. `test/guide.test.ts` holds the guide to the code: every link, path, export, option and number it names has to exist.
 - **A prompt in `skills/runway-scroll/assets/prompts.json` gets its `proven` date only after it has been run** by a fresh agent that has only the published package, and passed. `evals/` is how: `prepare.mjs` lays the projects out, `grade.mjs` grades what the agent leaves. Until then it's `null`, and the README doesn't show it.
