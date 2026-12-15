@@ -4,7 +4,7 @@ description: Native infinite scroll with runway-scroll, a page that loops so scr
 license: MIT
 metadata:
   library: '@webflow/runway-scroll'
-  library-version: '0.4.0'
+  library-version: '0.4.1'
 ---
 
 # runway-scroll

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-14
+
 ### Changed
 
 - The package's `homepage` is its GitHub README until the docs site launches.
